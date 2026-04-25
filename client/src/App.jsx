@@ -198,8 +198,8 @@ const App = () => {
 
   const loadTreatmentInfo = async (diseaseId) => {
     try {
-      const response = await axios.get(`/api/treatment/${diseaseId}`);
-      setTreatmentInfo(response.data);
+      const response = await axios.post(`http://localhost:3001/api/treatment/${diseaseId}`, {});
+      setTreatmentInfo(response.data.data || response.data);
     } catch (error) {
       console.error('获取治疗信息失败:', error);
       const disease = ruleEngine.getDiseaseInfo(diseaseId);
@@ -262,7 +262,7 @@ const App = () => {
         notes: feedbackData.notes
       };
 
-      await axios.post('/api/feedback', feedback);
+      await axios.post('http://localhost:3001/api/feedback', feedback);
       
       alert('反馈提交成功！感谢您的反馈。');
       
